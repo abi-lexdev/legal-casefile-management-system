@@ -248,7 +248,7 @@ generateReport = do
 
       case map toLower choice of
         "c" ->
-          putStrLn "Operation cancelled. No changes were made."
+          putStrLn "\nOperation cancelled. No changes were made."
         "p" -> do
           writeReportFile cf
           putStrLn "\nReport successfully generated."
