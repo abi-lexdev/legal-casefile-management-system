@@ -96,7 +96,6 @@ updateCasefile = do
           saveCases (updated : remaining)
           putStrLn "\nCasefile successfully updated."
 
-
 -- Prompt user to select and update a specific field.
 updateFields :: Casefile -> IO (Maybe Casefile)
 updateFields cf = do
@@ -170,7 +169,6 @@ deleteCasefile = do
       if confirmed
         then saveCases remaining >> putStrLn "\nCasefile successfully deleted."
         else putStrLn "\nOperation cancelled. No changes were made."
-
 
 -- Confirm deletion in two stages.
 confirmDelete :: Casefile -> IO Bool
@@ -253,7 +251,6 @@ generateReport = do
           putStrLn "\nReport successfully generated."
         _ ->
           putStrLn "Operation cancelled. No changes were made."
-
 
 writeReportFile :: Casefile -> IO ()
 writeReportFile cf = do
