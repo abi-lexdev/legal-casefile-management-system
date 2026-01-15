@@ -1,17 +1,16 @@
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE OverloadedStrings #-}
 
--- | Types.hs
---   Defines the core domain data type used throughout the system.
---   Demonstrates algebraic data types and typeclass derivation.
+-- Types.hs
+-- Defines the core domain data type used throughout the system.
+-- Shows data types and typeclass derivation.
 
 module Types where
 
 import GHC.Generics (Generic)
 import Data.Csv (FromNamedRecord, ToNamedRecord, DefaultOrdered)
 
--- | Casefile represents a single legal case entry.
---   Strong typing ensures invalid states cannot be represented.
+-- Casefile represents a single legal case entry.
+-- Strong typing ensures invalid states cannot be represented.
 data Casefile = Casefile
   { caseRef        :: String
   , customerName   :: String
@@ -27,7 +26,7 @@ data Casefile = Casefile
   , interestRate   :: Double
   } deriving (Show, Generic)
 
--- | Cassava typeclass instances enable header-based CSV encoding/decoding.
+-- Cassava typeclass instances enable header-based CSV encoding/decoding.
 instance FromNamedRecord Casefile
 instance ToNamedRecord Casefile
 instance DefaultOrdered Casefile
