@@ -190,7 +190,7 @@ confirmDelete cf = do
 finalDeleteConfirm :: IO Bool
 finalDeleteConfirm = do
   response <- promptValidated
-    "Type ‘yes’ to confirm deletion or ‘c’ to cancel: "
+    "WARNING! Deleting a casefile cannot be undone and all data in the deleted casefile will be permanently irretrievable. Type ‘yes’ to confirm deletion or ‘c’ to cancel: "
     (\s -> map toLower s == "yes" || map toLower s == "c")
 
   return (map toLower response == "yes")
@@ -242,13 +242,13 @@ generateReport = do
       cf <- promptCasefileByRef cases
 
       choice <- promptValidated
-        "\nEnter ‘p’ to generate the report or ‘c’ to cancel: "
-        (\s -> map toLower s `elem` ["p", "c"])
+        "\nEnter ‘g’ to generate the report or ‘c’ to cancel: "
+        (\s -> map toLower s `elem` ["g", "c"])
 
       case map toLower choice of
         "c" ->
           putStrLn "\nOperation cancelled. No changes were made."
-        "p" -> do
+        "g" -> do
           writeReportFile cf
           putStrLn "\nReport successfully generated."
         _ ->

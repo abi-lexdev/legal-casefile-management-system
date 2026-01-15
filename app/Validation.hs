@@ -31,7 +31,7 @@ promptYesNoCancel message = do
     "n" -> return 'n'
     "c" -> return 'c'
     _   -> do
-      putStrLn "Invalid input. Please enter ‘y’, ‘n’, or ‘c’."
+      putStrLn "Invalid input. Please only enter ‘y’ for yes, ‘n’ for no and ‘c’ for cancel: "
       promptYesNoCancel message
 
 -- Cancellation handler shared across the system.
