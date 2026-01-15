@@ -7,7 +7,6 @@ module Operations where
 import Types
 import CSVStore
 import Validation
-
 import Text.Read (readMaybe)
 import Data.Char (toLower)
 import Text.Printf (printf)

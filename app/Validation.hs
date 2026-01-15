@@ -7,7 +7,6 @@ module Validation where
 import Data.Char
 import System.IO (hFlush, stdout)
 
-
 -- Generic validated prompt.
 -- Polymorphic predicate allows reuse for all fields.
 promptValidated :: String -> (String -> Bool) -> IO String
@@ -20,7 +19,6 @@ promptValidated message validator = do
        putStrLn "\nInvalid input detected. Please enter valid characters only:"
        promptValidated message validator
      else return input
-
 
 -- Prompt for yes / no / cancel input.
 promptYesNoCancel :: String -> IO Char
